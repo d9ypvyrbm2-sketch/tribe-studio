@@ -242,7 +242,7 @@ body::before { display: none; }
 .fx-book-title { margin: 0; font: 800 clamp(56px, 8vw, 115px)/0.95 var(--fx-display); letter-spacing: -1.5px; }
 .fx-book-action { display: grid; gap: 15px; justify-items: end; }
 .fx-book-action p { margin: 0; font-size: 11px; color: var(--fx-muted-dark); }
-.fx-foot-info { display: grid; grid-template-columns: 1fr auto auto; gap: 48px 160px; padding: 47px 0; }
+.fx-foot-info { display: grid; grid-template-columns: 1fr auto auto auto; gap: 48px 96px; padding: 47px 0; }
 .fx-foot-info p { margin: 0; }
 .fx-foot-brand { font: 800 42px/1 var(--fx-display); }
 .fx-foot-branch { margin-top: 11px !important; font-size: 10px; letter-spacing: 3px; color: var(--fx-lime); }
@@ -362,3 +362,14 @@ body::before { display: none; }
 /* anchor jumps land below the sticky header (taller on tablets and phones, where the menu has its own row) */
 html { scroll-padding-top: 108px; }
 @media (max-width: 1100px) { html { scroll-padding-top: 136px; } }
+
+/* Book + Call side by side in the hero (2026-12-15). Call opens the phone's dialer. */
+.fx-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.fx-btn-line { background: transparent; color: var(--fx-cream) !important; border: 1px solid var(--fx-line-dark); }
+.fx-btn-line:hover { border-color: var(--fx-lime); filter: none; }
+.fx-foot-text a { text-decoration: underline; text-underline-position: from-font; }
+@media (max-width: 760px) {
+  .fx-hero-actions { width: 100%; }
+  .fx-hero-actions .fx-btn { flex: 1 1 200px; justify-content: space-between; }
+  .fx-call { justify-content: center !important; }
+}

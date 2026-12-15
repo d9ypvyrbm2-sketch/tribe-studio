@@ -47,7 +47,7 @@
     after.insertAdjacentElement("afterend", p);
     pills.push(p);
   }
-  addPill(document.querySelector(".fx-hero-cta"), "open-status-hero");
+  addPill(document.querySelector(".fx-hero-actions") || document.querySelector(".fx-hero-cta"), "open-status-hero");
   addPill(document.querySelector(".fx-hours-title"), "open-status-hours");
 
   function paint() {
