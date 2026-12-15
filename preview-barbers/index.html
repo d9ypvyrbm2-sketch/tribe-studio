@@ -31,7 +31,7 @@
   <!-- Fonts: Fraunces + Manrope, both SIL Open Font License 1.1 (free, commercial use allowed) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;800&family=Cinzel:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@400;600&family=Manrope:wght@400..700&family=Unbounded:wght@800;900&display=swap">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="entrance.css?v=20261114">
   <!-- Mark JavaScript as on before the page paints, so the entrance shows without a flash of the homepage. -->
@@ -39,11 +39,10 @@
   <link rel="preload" as="image" href="img/tribe-studio-storefront-entrance-color.webp" type="image/webp" fetchpriority="high">
   <link rel="preload" as="image" href="img/tribe-studio-barbershop-interior-east-boston.webp" type="image/webp">
   <link rel="preload" as="image" href="img/tribe-studio-doorway-view.webp" type="image/webp">
-  <link rel="stylesheet" href="shop.css?v=20261112c">
+  <link rel="stylesheet" href="shop.css?v=20261215">
   <link rel="stylesheet" href="../assistant/tribe-assistant.css">
   <link rel="stylesheet" href="../assistant/tribe-receptionist.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;800&family=Unbounded:wght@800;900&family=Inter:wght@400;600&display=swap">
-  <link rel="stylesheet" href="figma-site.css">
+  <link rel="stylesheet" href="figma-site.css?v=20261215">
 
   <!-- Structured data (validated with schema.org vocabulary; see SEO-REPORT.md).
        schema.org has no "BarberShop" type, so HairSalon (a LocalBusiness subtype Google supports) is the most specific valid type.
@@ -56,7 +55,7 @@
     "@id": "https://d9ypvyrbm2-sketch.github.io/tribe-studio/#business",
     "name": "The Tribe Studio",
     "alternateName": "The Tribe Studio 1 Maverick",
-    "description": "Barbershop at 55 Chelsea St in East Boston, near Logan Airport. Men's haircuts and fades, haircut and beard grooming, line ups, VIP service and hair color, by six barbers. Book online on Booksy.",
+    "description": "Barbershop at 55 Chelsea St in East Boston, near Logan Airport. Men's haircuts and fades, haircut and beard grooming, line ups, VIP service and hair color, by seven barbers. Book online on Booksy or call (857) 334-9508.",
     "url": "https://d9ypvyrbm2-sketch.github.io/tribe-studio/",
     "telephone": "+1-857-334-9508",
     "image": [
@@ -123,7 +122,7 @@
           "itemOffered": {
             "@type": "Service",
             "name": "Haircut",
-            "description": "Includes steam and a hair wash. With Keven, Dumar Gomez, Jean Carlos, Santi Vélez or Kevin Tabares."
+            "description": "Includes steam and a hair wash. With Keven, Dumar Gomez, Jean Carlos, Santi Vélez, Kevin Tabares or Ricardo (Rick)."
           },
           "price": "40.00",
           "priceCurrency": "USD"
@@ -321,7 +320,10 @@
     </div>
     <div class="shop-bottom">
       <p class="shop-hint" data-i18n="bb.hint">Tap a chair to meet your barber</p>
-      <button type="button" class="shop-more" id="shop-more" data-i18n="shop.more">See the full site</button>
+      <div class="shop-actions">
+        <a class="shop-book" href="https://booksy.com/en-us/1023543_the-tribe-studio-1-maverick_barber-shop_22412_boston?do=invite#ba_s=dl_1" target="_blank" rel="noopener noreferrer" aria-describedby="newtab"><span data-i18n="cta.bookBooksy">Book on Booksy</span> <span aria-hidden="true">↗</span></a>
+        <button type="button" class="shop-more" id="shop-more" data-i18n="shop.more">See the full site</button>
+      </div>
     </div>
   </div>
 
@@ -509,10 +511,13 @@
           <h1 id="fx-hero-title" class="fx-hero-title">YOUR CUT.<br>YOUR TRIBE.</h1>
           <span class="fx-rule" aria-hidden="true"></span>
           <p class="fx-hero-intro">Fresh fades. Clean lines. Your own point of view. Find your barber at The Tribe Studio 1 Maverick.</p>
-          <a class="fx-btn fx-btn-lime fx-hero-cta" href="https://booksy.com/en-us/1023543_the-tribe-studio-1-maverick_barber-shop_22412_boston?do=invite#ba_s=dl_1" target="_blank" rel="noopener noreferrer" aria-describedby="newtab"><span>Book your chair</span><span class="fx-arrow" aria-hidden="true">↗</span></a>
+          <div class="fx-hero-actions">
+            <a class="fx-btn fx-btn-lime fx-hero-cta" href="https://booksy.com/en-us/1023543_the-tribe-studio-1-maverick_barber-shop_22412_boston?do=invite#ba_s=dl_1" target="_blank" rel="noopener noreferrer" aria-describedby="newtab"><span>Book your chair</span><span class="fx-arrow" aria-hidden="true">↗</span></a>
+            <a class="fx-btn fx-btn-line fx-call" href="tel:+18573349508"><span>Call (857) 334-9508</span></a>
+          </div>
         </div>
         <figure class="fx-hero-photo">
-          <img class="fx-hero-main" src="img/fx/studio.webp" width="640" height="427" alt="Inside The Tribe Studio: gold and black barber chairs under hexagon ceiling lights" fetchpriority="high">
+          <img class="fx-hero-main" src="img/fx/studio.webp" srcset="img/fx/studio.webp 640w, img/fx/studio-1280w.webp 1280w, img/fx/studio-1600w.webp 1600w" sizes="(max-width: 1100px) 92vw, 52vw" width="640" height="427" alt="Inside The Tribe Studio: gold and black barber chairs under hexagon ceiling lights" fetchpriority="high">
           <div class="fx-hero-inset">
             <img src="img/fx/work-1.webp" width="960" height="960" alt="A fresh fade seen from behind" loading="lazy">
             <span>THE DETAILS MAKE THE DIFFERENCE.</span>
@@ -568,7 +573,7 @@
     <!-- 02 The studio -->
     <section class="fx-light fx-studio" id="studio" aria-labelledby="fx-studio-title">
       <figure class="fx-studio-photo">
-        <img src="img/fx/studio.webp" width="640" height="427" alt="The real studio at 55 Chelsea St" loading="lazy">
+        <img src="img/fx/studio.webp" srcset="img/fx/studio.webp 640w, img/fx/studio-1280w.webp 1280w, img/fx/studio-1600w.webp 1600w" sizes="(max-width: 1100px) 92vw, 50vw" width="640" height="427" alt="The real studio at 55 Chelsea St" loading="lazy">
         <figcaption><span>INSIDE THE TRIBE / 55 CHELSEA ST</span><span>EAST BOSTON, MA</span></figcaption>
       </figure>
       <div class="fx-studio-copy">
@@ -660,6 +665,7 @@
         <address class="fx-visit-addr">55 Chelsea St<br>East Boston, 02128</address>
         <p class="fx-visit-links">
           <a class="fx-underline" href="https://www.google.com/maps/search/?api=1&amp;query=55+Chelsea+St+East+Boston+02128" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">GET DIRECTIONS ↗</a>
+          <a class="fx-underline" href="tel:+18573349508">CALL (857) 334-9508</a>
           <a href="https://www.instagram.com/thetribestudiobarbershop/" target="_blank" rel="noopener noreferrer" aria-describedby="newtab">INSTAGRAM ↗</a>
         </p>
         <!-- Hours added to the Figma layout so visitors still see when the shop is open -->
@@ -692,7 +698,11 @@
       </div>
       <div>
         <p class="fx-foot-head">FIND THE STUDIO</p>
-        <p class="fx-foot-text">55 Chelsea St<br>East Boston, 02128</p>
+        <p class="fx-foot-text">55 Chelsea St<br>East Boston, 02128<br><a href="tel:+18573349508">(857) 334-9508</a></p>
+      </div>
+      <div>
+        <p class="fx-foot-head">OPENING HOURS</p>
+        <p class="fx-foot-text">Mon–Sat 9 AM–8 PM<br>Sunday 10 AM–4 PM</p>
       </div>
       <div>
         <p class="fx-foot-head">STAY IN THE LOOP</p>
@@ -713,6 +723,6 @@
   <!-- Brayan, the AI receptionist + booking assistant. data-api = the Vercel backend URL. Empty = booking steps, quick
        answers and Booksy's booking window still work; free chat and "remember me" wait for the backend. -->
   <script src="../assistant/tribe-receptionist.js" data-api="" data-booksy-id="1023543" defer></script>
-  <script src="home.js" defer></script>
+  <script src="home.js?v=20261215" defer></script>
 </body>
 </html>
