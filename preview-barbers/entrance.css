@@ -324,8 +324,9 @@
 /* the photo was taken on a sunny day, so wet or snowy weather cools and dims it a little */
 .weather-tint.is-rain  { opacity: 1; background: linear-gradient(rgb(30 42 58 / .46), rgb(24 32 44 / .36)); }
 .weather-tint.is-storm { opacity: 1; background: linear-gradient(rgb(16 22 34 / .66), rgb(14 18 28 / .54)); }
-.weather-tint.is-snow  { opacity: 1; background: linear-gradient(rgb(200 212 226 / .34), rgb(214 224 236 / .22) 70%, rgb(245 248 252 / .5)); }
-.weather-tint.is-fog   { opacity: 1; background: linear-gradient(rgb(222 226 230 / .62), rgb(214 218 222 / .42) 55%, rgb(206 210 214 / .3)); backdrop-filter: blur(1.2px); }
+/* Snow and fog no longer lay a white wash (or blur) over the photo: it made the storefront look milky and blurry
+   (Jean, 2026-12-16). Snow still shows falling flakes; fog shows the photo as it is. */
+.weather-tint.is-snow, .weather-tint.is-fog { opacity: 0; background: none; backdrop-filter: none; }
 .weather-tint.is-clear.is-fall { opacity: 1; background: linear-gradient(rgb(255 170 60 / .07), rgb(255 150 40 / .04)); }
 .weather-flash.is-on { animation: weather-flash .7s ease-out; }
 @keyframes weather-flash { 0% { opacity: 0; } 6% { opacity: .75; } 14% { opacity: .1; } 22% { opacity: .55; } 100% { opacity: 0; } }
