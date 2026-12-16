@@ -322,8 +322,8 @@
 .weather-fx { z-index: 4; display: block; }
 .weather-flash { z-index: 5; background: #eaf2ff; opacity: 0; }
 /* the photo was taken on a sunny day, so wet or snowy weather cools and dims it a little */
-.weather-tint.is-rain  { opacity: 1; background: linear-gradient(rgb(30 42 58 / .46), rgb(24 32 44 / .36)); }
-.weather-tint.is-storm { opacity: 1; background: linear-gradient(rgb(16 22 34 / .66), rgb(14 18 28 / .54)); }
+/* No colour layer over the photo in any weather (Jean, 2026-12-16): rain and storm show only their drops and lightning. */
+.weather-tint.is-rain, .weather-tint.is-storm { opacity: 0; background: none; }
 /* Snow and fog no longer lay a white wash (or blur) over the photo: it made the storefront look milky and blurry
    (Jean, 2026-12-16). Snow still shows falling flakes; fog shows the photo as it is. */
 .weather-tint.is-snow, .weather-tint.is-fog { opacity: 0; background: none; backdrop-filter: none; }
