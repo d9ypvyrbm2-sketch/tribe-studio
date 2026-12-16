@@ -32,6 +32,8 @@
   }
   var forced = (location.search.match(/[?&]weather=([a-z]+)/) || [])[1];
   var sky = "clear", leaves = isFall();
+  // Jean (2026-12-16): keep the falling snow he saw on a snowy night all the time, with no white layer.
+  var ALWAYS_SNOW = true;
   if (forced) { leaves = forced === "leaves"; sky = forced === "leaves" ? "clear" : forced; }
 
   // ---------- layers ----------
@@ -68,11 +70,12 @@
       n = sky === "storm" ? 260 : 170;
       for (i = 0; i < n; i++) drops.push({ x: rnd() * 1.3 - .15, y: rnd(), l: .025 + rnd() * .03, v: .9 + rnd() * .7, a: .25 + rnd() * .35 });
     }
-    if (sky === "snow") {
+    var snowy = sky === "snow" || ALWAYS_SNOW;
+    if (snowy) {
       for (i = 0; i < 150; i++) flakes.push({ x: rnd(), y: rnd(), r: .0018 + rnd() * .0042, v: .05 + rnd() * .09, s: rnd() * 6.3, w: .4 + rnd() * .9, a: .55 + rnd() * .45 });
     }
     if (leaves) {
-      n = sky === "clear" || sky === "fog" ? 16 : 7;       // fewer leaves in the air when it is raining or snowing
+      n = (sky === "clear" || sky === "fog") && !snowy ? 16 : 7;       // fewer leaves in the air when it is raining or snowing
       for (i = 0; i < n; i++) falling.push(newLeaf(true));
       // leaves lying on the sidewalk and the front step (the ground starts about 78% down the photo)
       for (i = 0; i < 46; i++) {
